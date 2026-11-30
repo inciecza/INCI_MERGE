@@ -1528,6 +1528,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Salesperson/Purchaser2_Inc - Field Customer Region Code_Inc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 150489453 - Field 1638344212 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1689406820">
+          <source>Customer Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Serial No. Master-B2F_Inc - Field Customer Name_Inc - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>
