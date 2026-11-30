@@ -41,9 +41,8 @@ codeunit 70801 "InciGeneral2_Inc"
         TempBlob: Codeunit "Temp Blob";
         OutStr: OutStream;
         InStr: InStream;
-        LineTxt: Text;
-        ExpDateTxt: Text;
         FileName: Text;
+        QRCodeTxt: Text;
         HasLines: Boolean;
     begin
         LSerialNoMaster.SetRange("Last ILE Entry No.", pEntryNo);
@@ -54,22 +53,12 @@ codeunit 70801 "InciGeneral2_Inc"
             repeat
                 LItem.Get(LSerialNoMaster."Item No.");
 
-                // 31.01.2029 -> 290131 (YYMMDD)
-                if LSerialNoMaster."Expiration Date" <> 0D then
-                    ExpDateTxt := Format(LSerialNoMaster."Expiration Date", 0, '<Year,2><Month,2><Day,2>')
-                else
-                    ExpDateTxt := '';
-
-                // 01 + GTIN + 21 + Serial + ;17 + SKT + 10 + Lot
-                LineTxt :=
-                    '01' + LItem.GTIN +
-                    '21' + LSerialNoMaster."Serial No." +
-                    ';17' + ExpDateTxt +
-                    '10' + LSerialNoMaster."Lot No.";
-
-                OutStr.WriteText(LineTxt);
-                OutStr.WriteText(); // satır sonu (CRLF)
-                HasLines := true;
+                QRCodeTxt := GetSerialNoQRCodeTxt(LSerialNoMaster, LItem.GTIN);
+                if QRCodeTxt <> '' then begin
+                    OutStr.WriteText(QRCodeTxt);
+                    OutStr.WriteText(); // satır sonu (CRLF)
+                    HasLines := true;
+                end;
             until LSerialNoMaster.Next() = 0;
         end;
 
@@ -78,6 +67,25 @@ codeunit 70801 "InciGeneral2_Inc"
             FileName := StrSubstNo('SerialNo_%1.txt', pEntryNo);
             DownloadFromStream(InStr, 'Seri No Txt', '', '', FileName);
         end;
+    end;
+
+    // 01 + GTIN + 21 + Serial + ;17 + SKT (YYMMDD) + 10 + Lot
+    // Değerlerden biri boşsa karekod üretilmez, boş döner.
+    procedure GetSerialNoQRCodeTxt(pSerialNoMaster: Record "Serial No. Master-B2F"; pGTIN: Code[14]): Text
+    begin
+        if (pGTIN = '') or
+           (pSerialNoMaster."Serial No." = '') or
+           (pSerialNoMaster."Expiration Date" = 0D) or
+           (pSerialNoMaster."Lot No." = '')
+        then
+            exit('');
+
+        // 31.01.2029 -> 290131
+        exit(
+            '01' + pGTIN +
+            '21' + pSerialNoMaster."Serial No." +
+            ';17' + Format(pSerialNoMaster."Expiration Date", 0, '<Year,2><Month,2><Day,2>') +
+            '10' + pSerialNoMaster."Lot No.");
     end;
 
     #region InspectionPlanStatusMail

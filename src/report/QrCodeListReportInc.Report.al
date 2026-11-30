@@ -99,7 +99,7 @@ report 70811 "Qr Code List Report_Inc"
         LItem: Record Item;
         LCustomer: Record Customer;
         LSalesShipmnt: Record "Sales Shipment Header";
-        LDateTxt: Text[20];
+        LInciGeneral2: Codeunit InciGeneral2_Inc;
     begin
         Clear(LSerialNoList);
         LSerialNoList.SetRange("Last Posting Date", StartDate, EndDate);
@@ -138,9 +138,7 @@ report 70811 "Qr Code List Report_Inc"
                     TempVLE."Source No." := CopyStr(LSalesShipmnt."Ship-to City", 1, 20); //Şehir --
                     TempVLE."Order No." := CopyStr(LSalesShipmnt."Ship-to County", 1, 20); //İlçe
                 end;
-                Clear(LDateTxt);
-                LDateTxt := DelChr(Format(TempVLE."Document Date", 0, '<Day,2>.<Month,2>.<Year>'), '=', '.');
-                TempVLE.Description := '01' + TempVLE."Item Charge No." + '21' + TempVLE."User ID" + ';17' + LDateTxt; //QrBarcode--
+                TempVLE.Description := LInciGeneral2.GetSerialNoQRCodeTxt(LSerialNoList, LItem.GTIN); //QrBarcode--
                 TempVLE.Insert();
             until LSerialNoList.Next() = 0;
     end;
