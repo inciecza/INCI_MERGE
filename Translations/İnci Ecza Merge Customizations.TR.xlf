@@ -1699,14 +1699,12 @@
           <source>GS1 text: 01&lt;GTIN&gt;21&lt;Serial No.&gt;;17&lt;YYMMDD&gt;10&lt;Lot No.&gt;</source>
           <target>GS1 metni: 01&lt;GTIN&gt;21&lt;Seri No.&gt;;17&lt;YYMMDD&gt;10&lt;Lot No.&gt;</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Serial No. List-B2F_Inc - Control QRCode_Inc - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2075882751 - Control 2171134367 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4107397770">
           <source>QRCode</source>
           <target>Karekod</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Serial No. List-B2F_Inc - Control QRCode_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2973108816 - Action 2644261591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2938519335">
