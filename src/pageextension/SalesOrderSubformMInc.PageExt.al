@@ -47,7 +47,7 @@ pageextension 70809 "Sales Order SubformM_Inc" extends "Sales Order Subform"
                 ApplicationArea = All;
                 Caption = 'Item Miad Location Page';
                 Image = Form;
-                ShortcutKey = 'Ctrl+F11';
+                visible = false;
 
                 trigger OnAction()
                 var

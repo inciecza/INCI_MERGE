@@ -54,7 +54,7 @@ pageextension 70812 "Sales Quote Subform2_Inc" extends "Sales Quote Subform"
                 ApplicationArea = All;
                 Caption = 'Item Miad Location Page';
                 Image = Form;
-                ShortcutKey = 'Ctrl+F11';
+                visible = false;
 
                 trigger OnAction()
                 var

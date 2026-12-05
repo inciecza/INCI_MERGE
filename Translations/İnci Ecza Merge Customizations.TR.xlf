@@ -1361,7 +1361,7 @@
         </trans-unit>
         <trans-unit id="Report 2062703470 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planned Monthly Cash Flow Report - A</source>
-          <target>Planlanmış Aylık Nakit Akışı Raporu</target>
+          <target>Yıllık Nakit Akım Planlaması</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Plan. Monthly CashFlow Rep. - Property Caption</note>
         </trans-unit>

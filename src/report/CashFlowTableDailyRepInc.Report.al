@@ -198,6 +198,8 @@ report 70827 "CashFlow Table Daily Rep._Inc"
                         AddToTempVLE(CFEntry."Cash Flow Date", 21, Abs(GetEntryAmountLCY(CFEntry))); // Müşteri Çekleri
                     CFEntry."Source Type"::"Cash Flow Manual Expense":
                         AddManualExpenseEntry(CFEntry);
+                    CFEntry."Source Type"::"Cash Flow Manual Revenue":
+                        AddManualRevenueEntry(CFEntry);
                     CFEntry."Source Type"::Receivables:
                         AddReceivableEntry(CFEntry);
                 end;
@@ -254,6 +256,29 @@ report 70827 "CashFlow Table Daily Rep._Inc"
             ManualExpense."Expense Type_Inc"::Salary,
             ManualExpense."Expense Type_Inc"::Rent:
                 AddToTempVLE(pCFEntry."Cash Flow Date", 6, AmountLCY);
+        end;
+    end;
+
+    // Manuel gelir: Source No. ile Cash Flow Manual Revenue'ye gidilir.
+    local procedure AddManualRevenueEntry(var pCFEntry: Record "Cash Flow Forecast Entry")
+    var
+        ManualRevenue: Record "Cash Flow Manual Revenue";
+        AmountLCY: Decimal;
+    begin
+        if not ManualRevenue.Get(pCFEntry."Source No.") then
+            exit;
+
+        AmountLCY := Abs(GetEntryAmountLCY(pCFEntry));
+
+        case ManualRevenue."Revenue Type_Inc" of
+            ManualRevenue."Revenue Type_Inc"::Public://Kamu
+                AddToTempVLE(pCFEntry."Cash Flow Date", 22, AmountLCY);
+            ManualRevenue."Revenue Type_Inc"::Private://Özel
+                AddToTempVLE(pCFEntry."Cash Flow Date", 23, AmountLCY);
+            ManualRevenue."Revenue Type_Inc"::Cheque://Özel
+                AddToTempVLE(pCFEntry."Cash Flow Date", 24, AmountLCY);
+            ManualRevenue."Revenue Type_Inc"::"Export LC"://Özel
+                AddToTempVLE(pCFEntry."Cash Flow Date", 24, AmountLCY);
         end;
     end;
 
@@ -427,8 +452,12 @@ report 70827 "CashFlow Table Daily Rep._Inc"
     // Boş döviz = TL, bilinen 5 kur için tutar x kur, diğerleri için pFallbackLCY (kaydın kendi LCY tutarı)
     local procedure ConvertToLCY(pCurrencyCode: Code[10]; pAmount: Decimal; pFallbackLCY: Decimal): Decimal
     begin
-        if pCurrencyCode = '' then
-            exit(pAmount);
+        if pCurrencyCode = '' then begin
+            if pAmount = 0 then
+                exit(pFallbackLCY)
+            else
+                exit(pAmount);
+        end;
 
         if pCurrencyCode in ['EUR', 'USD', 'GBP', 'GRAM', 'ONS'] then
             exit(pAmount * GetRate(pCurrencyCode));
@@ -496,6 +525,12 @@ report 70827 "CashFlow Table Daily Rep._Inc"
                 TempVLE."Cost Amount (Expected) (ACY)" += pAmount;
             21:
                 TempVLE."Cost Amount (Non-Invtbl.)" += pAmount;
+            22:
+                TempVLE."Purchase Amount (Expected)" += pAmount;
+            23:
+                TempVLE."Expected Cost Posted to G/L" += pAmount;
+            24:
+                TempVLE."Exp. Cost Posted to G/L (ACY)" += pAmount;
         end;
         TempVLE.Modify();
     end;
