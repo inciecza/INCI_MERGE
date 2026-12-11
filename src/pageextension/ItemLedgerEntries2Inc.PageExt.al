@@ -36,6 +36,42 @@ pageextension 70825 "Item Ledger Entries2_Inc" extends "Item Ledger Entries"
                     IncItemIdentLabel.RunModal();
                 end;
             }
+            action(PackagingLabel_Inc)
+            {
+                ApplicationArea = All;
+                Caption = 'Print Packaging Label';
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Image = Print;
+                ToolTip = 'Prints the packaging label for the selected item ledger entries.';
+
+                trigger OnAction()
+                var
+                    SelectedItemLedgerEntry: Record "Item Ledger Entry";
+                    TempTrackingSpecification: Record "Tracking Specification" temporary;
+                    IncPackagingLabel: Report "Inc Packaging Label_Inc";
+                begin
+                    // Seçili madde defteri kayıtlarından geçici izleme satırları oluşturulur
+                    CurrPage.SetSelectionFilter(SelectedItemLedgerEntry);
+                    if SelectedItemLedgerEntry.FindSet() then
+                        repeat
+                            TempTrackingSpecification.Init();
+                            TempTrackingSpecification."Entry No." := SelectedItemLedgerEntry."Entry No.";
+                            TempTrackingSpecification."Item No." := SelectedItemLedgerEntry."Item No.";
+                            TempTrackingSpecification."Variant Code" := SelectedItemLedgerEntry."Variant Code";
+                            TempTrackingSpecification."Location Code" := SelectedItemLedgerEntry."Location Code";
+                            TempTrackingSpecification."Lot No." := SelectedItemLedgerEntry."Lot No.";
+                            TempTrackingSpecification."Serial No." := SelectedItemLedgerEntry."Serial No.";
+                            TempTrackingSpecification."Expiration Date" := SelectedItemLedgerEntry."Expiration Date";
+                            TempTrackingSpecification."Quantity (Base)" := SelectedItemLedgerEntry.Quantity;
+                            TempTrackingSpecification.Insert();
+                        until SelectedItemLedgerEntry.Next() = 0;
+
+                    IncPackagingLabel.SetTrackingSpecification(TempTrackingSpecification);
+                    IncPackagingLabel.RunModal();
+                end;
+            }
         }
     }
 }

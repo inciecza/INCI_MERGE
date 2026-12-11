@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-11-05T06:29:51.3933590Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-12-11T08:27:33.7876896Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -216,7 +216,7 @@
                               <Top>38.58958mm</Top>
                               <Left>25.26875mm</Left>
                               <Height>8mm</Height>
-                              <Width>75.08818mm</Width>
+                              <Width>51.36388mm</Width>
                               <ZIndex>5</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -277,7 +277,7 @@
                               <Top>47.58958mm</Top>
                               <Left>25.26875mm</Left>
                               <Height>8mm</Height>
-                              <Width>75.08818mm</Width>
+                              <Width>51.36388mm</Width>
                               <ZIndex>7</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -338,7 +338,7 @@
                               <Top>56.58958mm</Top>
                               <Left>25.26875mm</Left>
                               <Height>8mm</Height>
-                              <Width>75.08818mm</Width>
+                              <Width>51.36388mm</Width>
                               <ZIndex>9</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -399,7 +399,7 @@
                               <Top>65.58958mm</Top>
                               <Left>25.26875mm</Left>
                               <Height>8mm</Height>
-                              <Width>75.08818mm</Width>
+                              <Width>51.36388mm</Width>
                               <ZIndex>11</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -460,7 +460,7 @@
                               <Top>74.58958mm</Top>
                               <Left>25.26875mm</Left>
                               <Height>8mm</Height>
-                              <Width>75.08818mm</Width>
+                              <Width>51.36388mm</Width>
                               <ZIndex>13</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -542,7 +542,7 @@
                                     <TextRun>
                                       <Value>=Fields!StorageCondition.Value</Value>
                                       <Style>
-                                        <FontSize>9pt</FontSize>
+                                        <FontSize>6pt</FontSize>
                                       </Style>
                                     </TextRun>
                                   </TextRuns>
@@ -553,7 +553,7 @@
                               </Paragraphs>
                               <Top>9.17708mm</Top>
                               <Left>76.63263mm</Left>
-                              <Height>28.00139mm</Height>
+                              <Height>19.4125mm</Height>
                               <Width>23.7243mm</Width>
                               <ZIndex>16</ZIndex>
                               <Style>
@@ -592,6 +592,71 @@
                               <Height>6.4125mm</Height>
                               <Width>76.63263mm</Width>
                               <ZIndex>17</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>1mm</PaddingLeft>
+                                <PaddingRight>1mm</PaddingRight>
+                                <PaddingTop>0.5mm</PaddingTop>
+                                <PaddingBottom>0.5mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="ItemLotQRCode">
+                              <rd:DefaultName>ItemLotQRCode</rd:DefaultName>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>=Fields!ItemLotQRCode.Value</Value>
+                                      <Style>
+                                        <FontFamily>IDAutomation2D</FontFamily>
+                                        <FontSize>7pt</FontSize>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <Top>33.78958mm</Top>
+                              <Left>76.98541mm</Left>
+                              <Height>28mm</Height>
+                              <Width>23.7243mm</Width>
+                              <ZIndex>18</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>0.5mm</PaddingLeft>
+                                <PaddingRight>0.5mm</PaddingRight>
+                                <PaddingTop>0.5mm</PaddingTop>
+                                <PaddingBottom>0.5mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="Textbox18">
+                              <rd:DefaultName>Textbox5</rd:DefaultName>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>ÜRÜN / LOT QR</Value>
+                                      <Style>
+                                        <FontSize>7pt</FontSize>
+                                        <FontWeight>Bold</FontWeight>
+                                        <TextDecoration>None</TextDecoration>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <Top>29.64791mm</Top>
+                              <Left>76.98541mm</Left>
+                              <Height>3.89861mm</Height>
+                              <Width>23.7243mm</Width>
+                              <ZIndex>20</ZIndex>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -688,6 +753,9 @@
         </Field>
         <Field Name="StorageCondition">
           <DataField>StorageCondition</DataField>
+        </Field>
+        <Field Name="ItemLotQRCode">
+          <DataField>ItemLotQRCode</DataField>
         </Field>
       </Fields>
       <Query>

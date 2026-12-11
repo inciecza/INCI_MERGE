@@ -1338,6 +1338,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Item Ledger Entries2_Inc - Action ItemIdentificationLabel_Inc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 875860813 - Action 3162499326 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
+          <source>Prints the packaging label for the selected item ledger entries.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Item Ledger Entries2_Inc - Action PackagingLabel_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 875860813 - Action 3162499326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
+          <source>Print Packaging Label</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Item Ledger Entries2_Inc - Action PackagingLabel_Inc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 875860813 - Action 2171134367 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
           <source>Download QR Code List</source>
           <note from="Developer" annotates="general" priority="2"></note>

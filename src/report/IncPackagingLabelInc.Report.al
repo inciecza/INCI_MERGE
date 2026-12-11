@@ -27,6 +27,7 @@ report 70824 "Inc Packaging Label_Inc"
                 column(BoxNo; Format(Number) + ' / ' + Format(BoxCount)) { }
                 column(InnerQty; Format(InnerQty)) { }
                 column(StorageCondition; StorageConditionTxt) { }
+                column(ItemLotQRCode; ItemLotQRCodeTxt) { }
 
                 trigger OnPreDataItem()
                 begin
@@ -51,6 +52,7 @@ report 70824 "Inc Packaging Label_Inc"
                 if not Item.Get(TempTrackingSpecification."Item No.") then
                     Clear(Item);
                 StorageConditionTxt := GetStorageCondition(Item."Warehouse Class Code");
+                ItemLotQRCodeTxt := EncodeQRCode('01' + TempTrackingSpecification."Item No." + '10' + TempTrackingSpecification."Lot No.");
             end;
         }
     }
@@ -102,6 +104,7 @@ report 70824 "Inc Packaging Label_Inc"
         BoxCount: Integer;
         InnerQty: Decimal;
         StorageConditionTxt: Text;
+        ItemLotQRCodeTxt: Text;
         DocCodeTxt: Label 'KG.PR.024.E34', Locked = true;
         TrackingSpecRequiredErr: Label 'Bu rapor Madde İzleme Satırları sayfasındaki butondan çalıştırılmalıdır.', Locked = true;
 
@@ -114,6 +117,16 @@ report 70824 "Inc Packaging Label_Inc"
                 TempTrackingSpecification := SourceTrackingSpecification;
                 TempTrackingSpecification.Insert();
             until SourceTrackingSpecification.Next() = 0;
+    end;
+
+    local procedure EncodeQRCode(SourceText: Text): Text
+    var
+        BarcodeFontProvider2D: Interface "Barcode Font Provider 2D";
+    begin
+        if SourceText = '' then
+            exit('');
+        BarcodeFontProvider2D := Enum::"Barcode Font Provider 2D"::IDAutomation2D;
+        exit(BarcodeFontProvider2D.EncodeFont(SourceText, Enum::"Barcode Symbology 2D"::"QR-Code"));
     end;
 
     local procedure GetStorageCondition(WarehouseClassCode: Code[10]): Text
