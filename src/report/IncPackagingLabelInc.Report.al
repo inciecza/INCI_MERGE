@@ -27,7 +27,8 @@ report 70824 "Inc Packaging Label_Inc"
                 column(BoxNo; Format(Number) + ' / ' + Format(BoxCount)) { }
                 column(InnerQty; Format(InnerQty)) { }
                 column(StorageCondition; StorageConditionTxt) { }
-                column(ItemLotQRCode; ItemLotQRCodeTxt) { }
+                column(ItemQRCode; ItemQRCodeTxt) { }
+                column(LotQRCode; LotQRCodeTxt) { }
 
                 trigger OnPreDataItem()
                 begin
@@ -52,7 +53,8 @@ report 70824 "Inc Packaging Label_Inc"
                 if not Item.Get(TempTrackingSpecification."Item No.") then
                     Clear(Item);
                 StorageConditionTxt := GetStorageCondition(Item."Warehouse Class Code");
-                ItemLotQRCodeTxt := EncodeQRCode('01' + TempTrackingSpecification."Item No." + '10' + TempTrackingSpecification."Lot No.");
+                ItemQRCodeTxt := EncodeQRCode(TempTrackingSpecification."Item No.");
+                LotQRCodeTxt := EncodeQRCode(TempTrackingSpecification."Lot No.");
             end;
         }
     }
@@ -104,7 +106,8 @@ report 70824 "Inc Packaging Label_Inc"
         BoxCount: Integer;
         InnerQty: Decimal;
         StorageConditionTxt: Text;
-        ItemLotQRCodeTxt: Text;
+        ItemQRCodeTxt: Text;
+        LotQRCodeTxt: Text;
         DocCodeTxt: Label 'KG.PR.024.E34', Locked = true;
         TrackingSpecRequiredErr: Label 'Bu rapor Madde İzleme Satırları sayfasındaki butondan çalıştırılmalıdır.', Locked = true;
 

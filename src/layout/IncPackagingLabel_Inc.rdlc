@@ -600,14 +600,14 @@
                                 <PaddingBottom>0.5mm</PaddingBottom>
                               </Style>
                             </Textbox>
-                            <Textbox Name="ItemLotQRCode">
-                              <rd:DefaultName>ItemLotQRCode</rd:DefaultName>
+                            <Textbox Name="ItemQRCode">
+                              <rd:DefaultName>ItemQRCode</rd:DefaultName>
                               <KeepTogether>true</KeepTogether>
                               <Paragraphs>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!ItemLotQRCode.Value</Value>
+                                      <Value>=Fields!ItemQRCode.Value</Value>
                                       <Style>
                                         <FontFamily>IDAutomation2D</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -621,9 +621,41 @@
                               </Paragraphs>
                               <Top>33.78958mm</Top>
                               <Left>76.98541mm</Left>
-                              <Height>28mm</Height>
+                              <Height>21.8mm</Height>
                               <Width>23.7243mm</Width>
                               <ZIndex>18</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>0.5mm</PaddingLeft>
+                                <PaddingRight>0.5mm</PaddingRight>
+                                <PaddingTop>0.5mm</PaddingTop>
+                                <PaddingBottom>0.5mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="LotQRCode">
+                              <rd:DefaultName>LotQRCode</rd:DefaultName>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>=Fields!LotQRCode.Value</Value>
+                                      <Style>
+                                        <FontFamily>IDAutomation2D</FontFamily>
+                                        <FontSize>7pt</FontSize>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <Top>60.2mm</Top>
+                              <Left>76.63263mm</Left>
+                              <Height>21.8mm</Height>
+                              <Width>23.7243mm</Width>
+                              <ZIndex>19</ZIndex>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
                                 <PaddingLeft>0.5mm</PaddingLeft>
@@ -639,7 +671,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>ÜRÜN / LOT QR</Value>
+                                      <Value>Ürün Kodu QR</Value>
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
@@ -657,6 +689,39 @@
                               <Height>3.89861mm</Height>
                               <Width>23.7243mm</Width>
                               <ZIndex>20</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>1mm</PaddingLeft>
+                                <PaddingRight>1mm</PaddingRight>
+                                <PaddingTop>0.5mm</PaddingTop>
+                                <PaddingBottom>0.5mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="Textbox19">
+                              <rd:DefaultName>Textbox5</rd:DefaultName>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>LOT No QR</Value>
+                                      <Style>
+                                        <FontSize>7pt</FontSize>
+                                        <FontWeight>Bold</FontWeight>
+                                        <TextDecoration>None</TextDecoration>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <Top>56.29514mm</Top>
+                              <Left>76.63264mm</Left>
+                              <Height>3.90486mm</Height>
+                              <Width>23.7243mm</Width>
+                              <ZIndex>21</ZIndex>
                               <Style>
                                 <VerticalAlign>Middle</VerticalAlign>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -754,8 +819,11 @@
         <Field Name="StorageCondition">
           <DataField>StorageCondition</DataField>
         </Field>
-        <Field Name="ItemLotQRCode">
-          <DataField>ItemLotQRCode</DataField>
+        <Field Name="ItemQRCode">
+          <DataField>ItemQRCode</DataField>
+        </Field>
+        <Field Name="LotQRCode">
+          <DataField>LotQRCode</DataField>
         </Field>
       </Fields>
       <Query>
