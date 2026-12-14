@@ -259,7 +259,7 @@ page 70806 "Bid Sales List_Inc"
         Rec.City := pBidLine.City;
         Rec."Document Line No." := pBidLine."Document Line No.";
         Rec."Item No." := pBidLine."Item No.";
-        Rec.GTIN := pBidLine.GTIN;
+        //Rec.GTIN := pBidLine.GTIN;
         Rec."Item Description" := pBidLine."Item Description";
         Rec."Manufacturer Name" := GetManufacturerName(pBidLine."Item No.");
         Rec.Quantity := pBidLine.Quantity;

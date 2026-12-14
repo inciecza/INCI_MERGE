@@ -13,6 +13,10 @@ pageextension 70801 "Sales Order2_Inc" extends "Sales Order"
                 LInciJobQueueEntryMang2Inc: Codeunit "Inci Job Queue Entry Mang2_Inc";
                 LInciGen: codeunit InciGeneral_Inc;
             begin
+
+                if Rec.Status <> Rec.Status::Released then
+                    Error('Serbest Bırakılmış Siparişler İçin Geçerlidir');
+
                 LSalesLine.Init();
                 LSalesLine.SetRange("Document No.", Rec."No.");
                 LSalesLine.SetRange("Document Type", Rec."Document Type");
