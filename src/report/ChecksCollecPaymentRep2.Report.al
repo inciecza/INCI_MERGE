@@ -108,7 +108,7 @@ report 70807 "Checks Collec. Payment Rep2"
                 begin
                     LCheque.SetRange("Our Cheque", false);
                     LCheque.Setfilter("Cheque Number", '<>%1', '');
-                    LCheque.Setfilter("Due Date", '<>%1', 0D);
+                    LCheque.Setfilter("Due Date", '>=%1', Today); // vadesi geçmişler gelmesin
                     LCheque.Setfilter(Amount, '<>%1', 0);
                     LCheque.Setfilter("Customer No.", '<>%1', '');
                     LCheque.SetRange("Present Location Type", LCheque."Present Location Type"::Portfolio);
@@ -120,7 +120,7 @@ report 70807 "Checks Collec. Payment Rep2"
                     LCheque.SetRange("Our Cheque", true);
                     LCheque.Setfilter("Cheque Number", '<>%1', '');
                     LCheque.Setfilter("Bank Account Code", '<>%1', '');
-                    LCheque.Setfilter("Due Date", '<>%1', 0D);
+                    LCheque.Setfilter("Due Date", '>=%1', Today); // vadesi geçmişler gelmesin
                     LCheque.Setfilter(Amount, '<>%1', 0);
                     LCheque.SetRange("Exists in unposted document", false);
                     LCheque.Setfilter("Transaction Standard Type", '<>%1', LCheque."Transaction Standard Type"::Paid);
