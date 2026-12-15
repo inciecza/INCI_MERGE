@@ -938,6 +938,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report G/L Budget Report_Inc - Control TahakkukAlacak - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Report 1591698021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Guaranty Limit Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Guaranty Limit Report_Inc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 4153454431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inc Item Identification Label</source>
           <note from="Developer" annotates="general" priority="2"></note>
