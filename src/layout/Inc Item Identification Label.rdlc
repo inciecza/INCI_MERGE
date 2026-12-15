@@ -449,7 +449,7 @@
                               <Top>44mm</Top>
                               <Left>38mm</Left>
                               <Height>6.8mm</Height>
-                              <Width>71mm</Width>
+                              <Width>25mm</Width>
                               <ZIndex>13</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -515,7 +515,7 @@
                               <Top>51.3mm</Top>
                               <Left>38mm</Left>
                               <Height>6.8mm</Height>
-                              <Width>71mm</Width>
+                              <Width>25mm</Width>
                               <ZIndex>15</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -581,7 +581,7 @@
                               <Top>58.6mm</Top>
                               <Left>38mm</Left>
                               <Height>6.8mm</Height>
-                              <Width>71mm</Width>
+                              <Width>25mm</Width>
                               <ZIndex>17</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -647,7 +647,7 @@
                               <Top>65.9mm</Top>
                               <Left>38mm</Left>
                               <Height>6.8mm</Height>
-                              <Width>71mm</Width>
+                              <Width>25mm</Width>
                               <ZIndex>19</ZIndex>
                               <Style>
                                 <PaddingLeft>1mm</PaddingLeft>
@@ -821,6 +821,140 @@
                                 <PaddingBottom>0.3mm</PaddingBottom>
                               </Style>
                             </Textbox>
+                            <Textbox Name="ItemQRCaption">
+                              <CanGrow>false</CanGrow>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>Ürün Kodu QR</Value>
+                                      <Style>
+                                        <FontFamily>Arial</FontFamily>
+                                        <FontSize>7pt</FontSize>
+                                        <FontWeight>Bold</FontWeight>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <rd:DefaultName>ItemQRCaption</rd:DefaultName>
+                              <Top>44mm</Top>
+                              <Left>63mm</Left>
+                              <Height>3.9mm</Height>
+                              <Width>23mm</Width>
+                              <ZIndex>25</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>0.5mm</PaddingLeft>
+                                <PaddingRight>0.5mm</PaddingRight>
+                                <PaddingTop>0.3mm</PaddingTop>
+                                <PaddingBottom>0.3mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="ItemQRCode">
+                              <CanGrow>false</CanGrow>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>=Fields!ItemQRCode.Value</Value>
+                                      <Style>
+                                        <FontFamily>IDAutomation2D</FontFamily>
+                                        <FontSize>7pt</FontSize>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <rd:DefaultName>ItemQRCode</rd:DefaultName>
+                              <Top>48mm</Top>
+                              <Left>63mm</Left>
+                              <Height>21.8mm</Height>
+                              <Width>23mm</Width>
+                              <ZIndex>26</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>0.5mm</PaddingLeft>
+                                <PaddingRight>0.5mm</PaddingRight>
+                                <PaddingTop>0.3mm</PaddingTop>
+                                <PaddingBottom>0.3mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="LotQRCaption">
+                              <CanGrow>false</CanGrow>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>LOT No QR</Value>
+                                      <Style>
+                                        <FontFamily>Arial</FontFamily>
+                                        <FontSize>7pt</FontSize>
+                                        <FontWeight>Bold</FontWeight>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <rd:DefaultName>LotQRCaption</rd:DefaultName>
+                              <Top>44mm</Top>
+                              <Left>86mm</Left>
+                              <Height>3.9mm</Height>
+                              <Width>23mm</Width>
+                              <ZIndex>27</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>0.5mm</PaddingLeft>
+                                <PaddingRight>0.5mm</PaddingRight>
+                                <PaddingTop>0.3mm</PaddingTop>
+                                <PaddingBottom>0.3mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="LotQRCode">
+                              <CanGrow>false</CanGrow>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>=Fields!LotQRCode.Value</Value>
+                                      <Style>
+                                        <FontFamily>IDAutomation2D</FontFamily>
+                                        <FontSize>7pt</FontSize>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style>
+                                    <TextAlign>Center</TextAlign>
+                                  </Style>
+                                </Paragraph>
+                              </Paragraphs>
+                              <rd:DefaultName>LotQRCode</rd:DefaultName>
+                              <Top>48mm</Top>
+                              <Left>86mm</Left>
+                              <Height>21.8mm</Height>
+                              <Width>23mm</Width>
+                              <ZIndex>28</ZIndex>
+                              <Style>
+                                <VerticalAlign>Middle</VerticalAlign>
+                                <PaddingLeft>0.5mm</PaddingLeft>
+                                <PaddingRight>0.5mm</PaddingRight>
+                                <PaddingTop>0.3mm</PaddingTop>
+                                <PaddingBottom>0.3mm</PaddingBottom>
+                              </Style>
+                            </Textbox>
                           </ReportItems>
                           <KeepTogether>true</KeepTogether>
                           <Style>
@@ -921,6 +1055,12 @@
         </Field>
         <Field Name="StorageCondition">
           <DataField>StorageCondition</DataField>
+        </Field>
+        <Field Name="ItemQRCode">
+          <DataField>ItemQRCode</DataField>
+        </Field>
+        <Field Name="LotQRCode">
+          <DataField>LotQRCode</DataField>
         </Field>
       </Fields>
       <Query>

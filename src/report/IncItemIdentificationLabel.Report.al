@@ -28,6 +28,8 @@ report 70825 "Inc Item Identification Label"
                 column(QuantityTxt; GetBoxQuantityTxt(Number)) { }
                 column(BoxNo; Format(Number) + ' / ' + Format(BoxCount)) { }
                 column(StorageCondition; StorageConditionTxt) { }
+                column(ItemQRCode; ItemQRCodeTxt) { }
+                column(LotQRCode; LotQRCodeTxt) { }
 
                 trigger OnPreDataItem()
                 begin
@@ -49,6 +51,10 @@ report 70825 "Inc Item Identification Label"
                 if not Item.Get("Item No.") then
                     Clear(Item);
                 StorageConditionTxt := GetStorageCondition(Item."Warehouse Class Code");
+                // FlowField: CalcFields çağrılmazsa boş gelir
+                CalcFields("Manufacturer Lot No.-INC");
+                ItemQRCodeTxt := EncodeQRCode("Item No.");
+                LotQRCodeTxt := EncodeQRCode("Lot No.");
                 CheckQuantities();
             end;
         }
@@ -126,6 +132,8 @@ report 70825 "Inc Item Identification Label"
         FirstBoxQty: Decimal;
         LastBoxQty: Decimal;
         StorageConditionTxt: Text;
+        ItemQRCodeTxt: Text;
+        LotQRCodeTxt: Text;
         EntryNoToPrint: Integer;
         EntryNoRequiredErr: Label 'Bu rapor Madde Hareketleri sayfasındaki butondan çalıştırılmalıdır.', Locked = true;
         DocCodeTxt: Label 'KG.PR.024.EK01.00', Locked = true;
@@ -160,6 +168,16 @@ report 70825 "Inc Item Identification Label"
                 BoxQty := (Abs(ItemLedgerEntry.Quantity) - FirstBoxQty - LastBoxQty) / (BoxCount - 2);
         end;
         exit(Format(BoxQty) + ' ' + ItemLedgerEntry."Unit of Measure Code");
+    end;
+
+    local procedure EncodeQRCode(SourceText: Text): Text
+    var
+        BarcodeFontProvider2D: Interface "Barcode Font Provider 2D";
+    begin
+        if SourceText = '' then
+            exit('');
+        BarcodeFontProvider2D := Enum::"Barcode Font Provider 2D"::IDAutomation2D;
+        exit(BarcodeFontProvider2D.EncodeFont(SourceText, Enum::"Barcode Symbology 2D"::"QR-Code"));
     end;
 
     local procedure GetStorageCondition(WarehouseClassCode: Code[10]): Text
