@@ -201,6 +201,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Separate Invoice Creation_Inc - Field Type No - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3302736117 - Method 2917192501 - NamedType 2836870124" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%2 bankasının %1 limiti yetersiz.\Kalan limit: %3\Teminat tutarı: %4</source>
+          <target>%2 bankasının %1 limiti yetersiz.\Kalan limit: %3\Teminat tutarı: %4</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Cash or Non-Cash, %2 = bank, %3 = remaining, %4 = amount</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Guaranty Limit Mgt_Inc - Method CheckLimitOnRelease - NamedType LimitErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3302736117 - Method 2917192501 - NamedType 2517458955" size-unit="char" translate="yes" xml:space="preserve">
+          <source>nakti</source>
+          <target>Nakti</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Guaranty Limit Mgt_Inc - Method CheckLimitOnRelease - NamedType CashTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3302736117 - Method 2917192501 - NamedType 3075685362" size-unit="char" translate="yes" xml:space="preserve">
+          <source>gayri nakti</source>
+          <target>Gayri Nakti</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Guaranty Limit Mgt_Inc - Method CheckLimitOnRelease - NamedType NonCashTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3302736117 - Method 2917192501 - NamedType 2221456054" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Verilen teminatı Release etmeden önce Banka Kodu girilmelidir.</source>
+          <target>Verilen teminatı Release etmeden önce Banka Kodu girilmelidir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Guaranty Limit Mgt_Inc - Method CheckLimitOnRelease - NamedType NoBankErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 342169165 - Method 2811346053 - NamedType 3493454506" size-unit="char" translate="yes" xml:space="preserve">
           <source>Merhaba,</source>
           <target>Merhaba,</target>
@@ -1129,7 +1153,6 @@
           <source>Guaranty Limit Report</source>
           <target>Teminat Limit Raporu</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Guaranty Limit Report_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4153454431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -1582,6 +1605,108 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension DMO Bid Purch.Req. Sub.-INC - Action PurchaseOrderDT_Inc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4112836362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Bank Limit Information</source>
+          <target>Banka Limiti Bilgisi</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control BankLimitInfo_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 2427646833 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the total cash limit of the selected bank.</source>
+          <target>Seçilen bankanın toplam nakit limitini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control CashLimit_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 2427646833 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Cash Limit</source>
+          <target>Nakit Limiti</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control CashLimit_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 686926834 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the remaining cash limit of the selected bank.</source>
+          <target>Seçilen bankanın kalan nakit limitini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control CashRemaining_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 686926834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Cash Remaining Limit</source>
+          <target>Kalan Nakit Limiti</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control CashRemaining_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 2344492332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the total non-cash limit of the selected bank.</source>
+          <target>Seçilen bankanın toplam gayri nakit limitini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control NonCashLimit_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 2344492332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Non-Cash Limit</source>
+          <target>Gayri Nakit Limiti</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control NonCashLimit_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4252899355 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the remaining non-cash limit of the selected bank.</source>
+          <target>Seçilen bankanın kalan gayri nakit limitini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control NonCashRemaining_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4252899355 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Non-Cash Remaining Limit</source>
+          <target>Kalan Gayri Nakit Limiti</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control NonCashRemaining_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 3224503392 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the sum of the cash and non-cash limits of the selected bank.</source>
+          <target>Seçilen bankanın toplam limitini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control TotalLimit_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 3224503392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Total Limit</source>
+          <target>Toplam Limit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control TotalLimit_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4188123071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the total remaining limit of the selected bank.</source>
+          <target>Seçilen bankanın toplam kalan limitini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control TotalRemaining_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4188123071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Total Remaining Limit</source>
+          <target>Toplam Kalan Limit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control TotalRemaining_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 3011091951 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the used amount of the active sent guaranties classified as cash for the selected bank.</source>
+          <target>Seçilen bankanın nakdi olarak sınıflandırılan aktif gönderilmiş teminatlarının kullanılan tutarını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control UsedCash_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 3011091951 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Used Cash Credit</source>
+          <target>Kullanılan Nakit Kredi</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control UsedCash_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4251260846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Specifies the used amount of the active sent guaranties classified as non-cash for the selected bank.</source>
+          <target>Seçilen bankanın gayri nakdi olarak sınıflandırılan aktif gönderilmiş teminatlarının kullanılan tutarını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control UsedNonCash_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3791032230 - Control 4251260846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2980585136">
+          <source>Used Non-Cash Credit</source>
+          <target>Kullanılan Gayri Nakit Kredi</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Guaranty Card B2F_Inc - Control UsedNonCash_Inc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2097912207 - NamedType 1965130449" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2097912207">
           <source>You are not allowed to change the status to Certified.</source>
           <target>Durumu Onaylandı olarak değiştirme izniniz yoktur.</target>
@@ -1857,6 +1982,13 @@
           <target>Özel Hastane</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item Category_Inc - Field Private hospital_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1298796624 - Field 787448107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Manufacturer Name2</source>
+          <target>Firma Adı</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item2_Inc - Field Manufacturer Name2_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3213911206 - Field 3810959726 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3399585325">
           <source>Customer Region Code</source>

@@ -64,6 +64,14 @@ pageextension 70815 "Item Card2_Inc" extends "Item Card"
         {
             Visible = VademecumVisible;
         }
+        addafter("Manufacturer Place-INC")
+        {
+            field("Manufacturer Name2_Inc"; Rec."Manufacturer Name2_Inc")
+            {
+                ApplicationArea = All;
+                editable = false;
+            }
+        }
     }
 
     trigger OnOpenPage()
