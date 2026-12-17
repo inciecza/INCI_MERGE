@@ -176,7 +176,7 @@ report 70815 "SKT Stock Report_Inc"
                             TempVLE."Invoiced Quantity" := LItemLedgerEntry."Remaining Quantity";
                             TempVLE."User ID" := LItemLedgerEntry."Lot No."; // Lot No
                             TempVLE."Item Charge No." := CopyStr(GetManufacturerName(LItemLedgerEntry."Item No."), 1, 20);
-                            TempVLE."Source No." := LItemLedgerEntry."Unit of Measure Code";
+                            TempVLE."Source No." := LItem."Base Unit of Measure";
                             if LotNo then
                                 TempVLE."Invoiced Quantity" := 1;
                             TempVLE.Insert();

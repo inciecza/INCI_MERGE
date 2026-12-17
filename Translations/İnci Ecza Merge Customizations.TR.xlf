@@ -1839,6 +1839,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Serial No. Entry-B2F_Inc - Action ImportGS1File_Inc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3213534719 - Control 3434615011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3884972938">
+          <source>Specifies the name of the customer or vendor of the movement.</source>
+          <target>Hareketin müşteri veya satıcı adını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Serial No. History-B2F_Inc - Control SourceName_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3213534719 - Control 3434615011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3884972938">
+          <source>Source Name</source>
+          <target>Kaynak Adı</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Serial No. History-B2F_Inc - Control SourceName_Inc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2075882751 - Control 2171134367 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4107397770">
           <source>GS1 text: 01&lt;GTIN&gt;21&lt;Serial No.&gt;;17&lt;YYMMDD&gt;10&lt;Lot No.&gt;</source>
           <target>GS1 metni: 01&lt;GTIN&gt;21&lt;Seri No.&gt;;17&lt;YYMMDD&gt;10&lt;Lot No.&gt;</target>
@@ -1987,7 +1999,6 @@
           <source>Manufacturer Name2</source>
           <target>Firma Adı</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item2_Inc - Field Manufacturer Name2_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3213911206 - Field 3810959726 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3399585325">
