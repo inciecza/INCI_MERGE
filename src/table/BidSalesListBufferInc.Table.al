@@ -97,6 +97,11 @@ table 70804 "Bid Sales List Buffer_Inc"
         {
             Caption = 'Müşteri No.', locked = true;
         }
+        field(24; "Quantity per Box"; Decimal)
+        {
+            Caption = 'Kutu İçi Miktar', locked = true;
+        }
+
     }
 
     keys

@@ -117,6 +117,11 @@ page 70806 "Bid Sales List_Inc"
                 {
                     ApplicationArea = All;
                 }
+                field("Quantity per Box"; Rec."Quantity per Box")
+                {
+                    ApplicationArea = All;
+                }
+
                 field(UnitPrice; Rec."Unit Price")
                 {
                     ApplicationArea = All;
@@ -244,6 +249,8 @@ page 70806 "Bid Sales List_Inc"
     end;
 
     local procedure FillBufferLine(pEntryNo: Integer; pBidHeader: Record "Bid Header-INC"; pBidLine: Record "Bid Quote Line-INC")
+    var
+        LItem: Record Item;
     begin
         Rec.Init();
         Rec."Entry No." := pEntryNo;
@@ -259,7 +266,12 @@ page 70806 "Bid Sales List_Inc"
         Rec.City := pBidLine.City;
         Rec."Document Line No." := pBidLine."Document Line No.";
         Rec."Item No." := pBidLine."Item No.";
-        //Rec.GTIN := pBidLine.GTIN;
+        LItem.Init();
+        if LItem.Get(pBidLine."Item No.") then begin
+            Rec.GTIN := LItem.GTIN;
+            Rec."Quantity per Box" := LItem."Quantity per BoxINC";
+
+        end;
         Rec."Item Description" := pBidLine."Item Description";
         Rec."Manufacturer Name" := GetManufacturerName(pBidLine."Item No.");
         Rec.Quantity := pBidLine.Quantity;
