@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-09-07T10:20:55.6180720Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-12-22T08:58:22.1843190Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -24,6 +24,91 @@
       <rd:DataSourceID>9e50899c-d95f-44ab-96f2-56762e7331e8</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="SelltoCustomerName">
+          <DataField>SelltoCustomerName</DataField>
+        </Field>
+        <Field Name="SelltoCustomerName2">
+          <DataField>SelltoCustomerName2</DataField>
+        </Field>
+        <Field Name="SelltoCity">
+          <DataField>SelltoCity</DataField>
+        </Field>
+        <Field Name="CompanyInfAddres">
+          <DataField>CompanyInfAddres</DataField>
+        </Field>
+        <Field Name="CompanyInfAddres2">
+          <DataField>CompanyInfAddres2</DataField>
+        </Field>
+        <Field Name="CompanyInfPhone">
+          <DataField>CompanyInfPhone</DataField>
+        </Field>
+        <Field Name="CompanyInfFax">
+          <DataField>CompanyInfFax</DataField>
+        </Field>
+        <Field Name="CompanyInfEMail">
+          <DataField>CompanyInfEMail</DataField>
+        </Field>
+        <Field Name="Description">
+          <DataField>Description</DataField>
+        </Field>
+        <Field Name="Unit_of_Measure_Code">
+          <DataField>Unit_of_Measure_Code</DataField>
+        </Field>
+        <Field Name="Quantity">
+          <DataField>Quantity</DataField>
+        </Field>
+        <Field Name="QuantityFormat">
+          <DataField>QuantityFormat</DataField>
+        </Field>
+        <Field Name="Unit_Price">
+          <DataField>Unit_Price</DataField>
+        </Field>
+        <Field Name="Unit_PriceFormat">
+          <DataField>Unit_PriceFormat</DataField>
+        </Field>
+        <Field Name="Amount">
+          <DataField>Amount</DataField>
+        </Field>
+        <Field Name="AmountFormat">
+          <DataField>AmountFormat</DataField>
+        </Field>
+        <Field Name="ManufacturerCode">
+          <DataField>ManufacturerCode</DataField>
+        </Field>
+        <Field Name="ItemBarcode">
+          <DataField>ItemBarcode</DataField>
+        </Field>
+        <Field Name="LineNo">
+          <DataField>LineNo</DataField>
+        </Field>
+        <Field Name="InciEczaID">
+          <DataField>InciEczaID</DataField>
+        </Field>
+        <Field Name="IsinAdi">
+          <DataField>IsinAdi</DataField>
+        </Field>
+        <Field Name="AlımTuru">
+          <DataField>AlımTuru</DataField>
+        </Field>
+        <Field Name="HastaAdi">
+          <DataField>HastaAdi</DataField>
+        </Field>
+        <Field Name="Payment_Terms_Code">
+          <DataField>Payment_Terms_Code</DataField>
+        </Field>
+        <Field Name="Expiration_Date">
+          <DataField>Expiration_Date</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -32,16 +117,19 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.52198in</Width>
+                  <Width>0.41781in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1in</Width>
+                  <Width>0.91668in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.05894in</Width>
+                  <Width>1.72223in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.48611in</Width>
@@ -183,6 +271,43 @@
                                 <TextRun>
                                   <Value>Mal Kaleminin Adı ve Kısa
 Açıklaması</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Silver</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox1">
+                          <rd:DefaultName>Textbox1</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Miad Tarihi</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -375,7 +500,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!LineNo.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -410,7 +535,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!ManufacturerCode.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -445,7 +570,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!ItemBarcode.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -480,7 +605,43 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!Description.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Expiration_Date">
+                          <rd:DefaultName>Expiration_Date</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Expiration_Date.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>d</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -515,7 +676,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!Unit_of_Measure_Code.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>n2</Format>
                                   </Style>
                                 </TextRun>
@@ -551,7 +712,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!Quantity.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>#,0;(#,0)</Format>
                                   </Style>
                                 </TextRun>
@@ -587,7 +748,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!Unit_Price.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>n4</Format>
                                   </Style>
                                 </TextRun>
@@ -623,7 +784,7 @@ Açıklaması</Value>
                                 <TextRun>
                                   <Value>=Fields!Amount.Value</Value>
                                   <Style>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <Format>n2</Format>
                                   </Style>
                                 </TextRun>
@@ -686,9 +847,10 @@ Açıklaması</Value>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <ColSpan>7</ColSpan>
+                        <ColSpan>8</ColSpan>
                       </CellContents>
                     </TablixCell>
+                    <TablixCell />
                     <TablixCell />
                     <TablixCell />
                     <TablixCell />
@@ -746,6 +908,7 @@ Açıklaması</Value>
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
+                <TablixMember />
               </TablixMembers>
             </TablixColumnHierarchy>
             <TablixRowHierarchy>
@@ -765,7 +928,7 @@ Açıklaması</Value>
             <Top>0.04167in</Top>
             <Left>0.21634in</Left>
             <Height>1.02778in</Height>
-            <Width>7.54282in</Width>
+            <Width>8.01862in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -776,7 +939,7 @@ Açıklaması</Value>
         <Height>1.1002in</Height>
         <Style />
       </Body>
-      <Width>7.93624in</Width>
+      <Width>8.23496in</Width>
       <Page>
         <PageHeader>
           <Height>4.85639in</Height>
@@ -816,70 +979,6 @@ Açıklaması</Value>
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
-            <Textbox Name="SelltoCustomerName">
-              <rd:DefaultName>SelltoCustomerName</rd:DefaultName>
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=First(Fields!SelltoCustomerName.Value, "DataSet_Result")</Value>
-                      <Style>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.08902in</Top>
-              <Left>0.21634in</Left>
-              <Height>0.25in</Height>
-              <Width>4.33797in</Width>
-              <ZIndex>1</ZIndex>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="SelltoCity">
-              <rd:DefaultName>SelltoCity</rd:DefaultName>
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=First(Fields!SelltoCity.Value, "DataSet_Result")</Value>
-                      <Style>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>3.3668in</Top>
-              <Left>0.21634in</Left>
-              <Height>0.25in</Height>
-              <Width>4.33797in</Width>
-              <ZIndex>2</ZIndex>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
             <Textbox Name="Textbox22">
               <rd:DefaultName>Textbox22</rd:DefaultName>
               <CanGrow>true</CanGrow>
@@ -902,7 +1001,7 @@ Açıklaması</Value>
               <Left>0.21634in</Left>
               <Height>0.25in</Height>
               <Width>0.82639in</Width>
-              <ZIndex>3</ZIndex>
+              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -935,7 +1034,7 @@ Açıklaması</Value>
               <Left>0.21634in</Left>
               <Height>0.25in</Height>
               <Width>0.82639in</Width>
-              <ZIndex>4</ZIndex>
+              <ZIndex>2</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -968,7 +1067,7 @@ Açıklaması</Value>
               <Left>0.21634in</Left>
               <Height>0.25in</Height>
               <Width>0.82639in</Width>
-              <ZIndex>5</ZIndex>
+              <ZIndex>3</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1001,7 +1100,7 @@ Açıklaması</Value>
               <Left>0.21634in</Left>
               <Height>0.25in</Height>
               <Width>0.82639in</Width>
-              <ZIndex>6</ZIndex>
+              <ZIndex>4</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1033,7 +1132,7 @@ Açıklaması</Value>
               <Left>5.41194in</Left>
               <Height>0.25in</Height>
               <Width>1.00358in</Width>
-              <ZIndex>7</ZIndex>
+              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1067,7 +1166,7 @@ Açıklaması</Value>
               <Left>6.87028in</Left>
               <Height>0.24306in</Height>
               <Width>0.88888in</Width>
-              <ZIndex>8</ZIndex>
+              <ZIndex>6</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1101,7 +1200,7 @@ Açıklaması</Value>
               <Left>5.11778in</Left>
               <Height>0.25in</Height>
               <Width>0.28028in</Width>
-              <ZIndex>9</ZIndex>
+              <ZIndex>7</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1135,7 +1234,7 @@ Açıklaması</Value>
               <Left>6.44667in</Left>
               <Height>0.25in</Height>
               <Width>0.40973in</Width>
-              <ZIndex>10</ZIndex>
+              <ZIndex>8</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1169,7 +1268,7 @@ Açıklaması</Value>
               <Left>6.09597in</Left>
               <Height>0.25in</Height>
               <Width>1.66319in</Width>
-              <ZIndex>11</ZIndex>
+              <ZIndex>9</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1203,7 +1302,7 @@ Açıklaması</Value>
               <Left>5.53098in</Left>
               <Height>0.25in</Height>
               <Width>0.53722in</Width>
-              <ZIndex>12</ZIndex>
+              <ZIndex>10</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1222,7 +1321,7 @@ Açıklaması</Value>
               <Left>4.62375in</Left>
               <Height>1.51041in</Height>
               <Width>3.05209in</Width>
-              <ZIndex>13</ZIndex>
+              <ZIndex>11</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1237,7 +1336,7 @@ Açıklaması</Value>
               <Left>0.21634in</Left>
               <Height>1.78472in</Height>
               <Width>2.82292in</Width>
-              <ZIndex>14</ZIndex>
+              <ZIndex>12</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1268,7 +1367,7 @@ Açıklaması</Value>
               <Left>1.1469in</Left>
               <Height>0.25in</Height>
               <Width>2.1875in</Width>
-              <ZIndex>15</ZIndex>
+              <ZIndex>13</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1301,7 +1400,7 @@ Açıklaması</Value>
               <Left>1.04273in</Left>
               <Height>0.25in</Height>
               <Width>0.10417in</Width>
-              <ZIndex>16</ZIndex>
+              <ZIndex>14</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1334,7 +1433,7 @@ Açıklaması</Value>
               <Left>1.04273in</Left>
               <Height>0.25in</Height>
               <Width>0.10417in</Width>
-              <ZIndex>17</ZIndex>
+              <ZIndex>15</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1367,7 +1466,7 @@ Açıklaması</Value>
               <Left>1.04273in</Left>
               <Height>0.25in</Height>
               <Width>0.10417in</Width>
-              <ZIndex>18</ZIndex>
+              <ZIndex>16</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1400,7 +1499,7 @@ Açıklaması</Value>
               <Left>1.04273in</Left>
               <Height>0.25in</Height>
               <Width>0.10417in</Width>
-              <ZIndex>19</ZIndex>
+              <ZIndex>17</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1435,7 +1534,7 @@ Açıklaması</Value>
               <Left>1.1469in</Left>
               <Height>0.25in</Height>
               <Width>2.1875in</Width>
-              <ZIndex>20</ZIndex>
+              <ZIndex>18</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1470,7 +1569,7 @@ Açıklaması</Value>
               <Left>1.1469in</Left>
               <Height>0.25in</Height>
               <Width>2.1875in</Width>
-              <ZIndex>21</ZIndex>
+              <ZIndex>19</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1505,7 +1604,7 @@ Açıklaması</Value>
               <Left>1.1469in</Left>
               <Height>0.25in</Height>
               <Width>2.1875in</Width>
-              <ZIndex>22</ZIndex>
+              <ZIndex>20</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1516,6 +1615,85 @@ Açıklaması</Value>
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
+            <Rectangle Name="Rectangle1">
+              <ReportItems>
+                <Textbox Name="SelltoCustomerName">
+                  <rd:DefaultName>SelltoCustomerName</rd:DefaultName>
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=First(Fields!SelltoCustomerName.Value, "DataSet_Result")</Value>
+                          <Style>
+                            <FontWeight>Bold</FontWeight>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.09721in</Top>
+                  <Left>0in</Left>
+                  <Height>0.25in</Height>
+                  <Width>4.2338in</Width>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <PaddingLeft>2pt</PaddingLeft>
+                    <PaddingRight>2pt</PaddingRight>
+                    <PaddingTop>2pt</PaddingTop>
+                    <PaddingBottom>2pt</PaddingBottom>
+                  </Style>
+                </Textbox>
+                <Textbox Name="SelltoCity">
+                  <rd:DefaultName>SelltoCity</rd:DefaultName>
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=First(Fields!SelltoCity.Value, "DataSet_Result")</Value>
+                          <Style>
+                            <FontWeight>Bold</FontWeight>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.37499in</Top>
+                  <Left>0in</Left>
+                  <Height>0.25in</Height>
+                  <Width>4.2338in</Width>
+                  <ZIndex>1</ZIndex>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <PaddingLeft>2pt</PaddingLeft>
+                    <PaddingRight>2pt</PaddingRight>
+                    <PaddingTop>2pt</PaddingTop>
+                    <PaddingBottom>2pt</PaddingBottom>
+                  </Style>
+                </Textbox>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Top>2.82167in</Top>
+              <Left>0.21634in</Left>
+              <Height>0.73958in</Height>
+              <Width>4.33797in</Width>
+              <ZIndex>21</ZIndex>
+              <Style>
+                <Border>
+                  <Style>Solid</Style>
+                  <Width>1.5pt</Width>
+                </Border>
+              </Style>
+            </Rectangle>
           </ReportItems>
           <Style>
             <Border>
@@ -1709,6 +1887,12 @@ Açıklaması</Value>
       </Page>
     </ReportSection>
   </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -2076,83 +2260,4 @@ hRAUfWedn55TCki0IZLphgoQgpxnXfs06fmtvbeWKA4eHWZkcorQ8+npaKe70kbg+r5uz8/sgYcQ030v
   </EmbeddedImages>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="SelltoCustomerName">
-          <DataField>SelltoCustomerName</DataField>
-        </Field>
-        <Field Name="SelltoCustomerName2">
-          <DataField>SelltoCustomerName2</DataField>
-        </Field>
-        <Field Name="SelltoCity">
-          <DataField>SelltoCity</DataField>
-        </Field>
-        <Field Name="CompanyInfAddres">
-          <DataField>CompanyInfAddres</DataField>
-        </Field>
-        <Field Name="CompanyInfAddres2">
-          <DataField>CompanyInfAddres2</DataField>
-        </Field>
-        <Field Name="CompanyInfPhone">
-          <DataField>CompanyInfPhone</DataField>
-        </Field>
-        <Field Name="CompanyInfFax">
-          <DataField>CompanyInfFax</DataField>
-        </Field>
-        <Field Name="CompanyInfEMail">
-          <DataField>CompanyInfEMail</DataField>
-        </Field>
-        <Field Name="Description">
-          <DataField>Description</DataField>
-        </Field>
-        <Field Name="Unit_of_Measure_Code">
-          <DataField>Unit_of_Measure_Code</DataField>
-        </Field>
-        <Field Name="Quantity">
-          <DataField>Quantity</DataField>
-        </Field>
-        <Field Name="QuantityFormat">
-          <DataField>QuantityFormat</DataField>
-        </Field>
-        <Field Name="Unit_Price">
-          <DataField>Unit_Price</DataField>
-        </Field>
-        <Field Name="Unit_PriceFormat">
-          <DataField>Unit_PriceFormat</DataField>
-        </Field>
-        <Field Name="Amount">
-          <DataField>Amount</DataField>
-        </Field>
-        <Field Name="AmountFormat">
-          <DataField>AmountFormat</DataField>
-        </Field>
-        <Field Name="ManufacturerCode">
-          <DataField>ManufacturerCode</DataField>
-        </Field>
-        <Field Name="ItemBarcode">
-          <DataField>ItemBarcode</DataField>
-        </Field>
-        <Field Name="LineNo">
-          <DataField>LineNo</DataField>
-        </Field>
-        <Field Name="InciEczaID">
-          <DataField>InciEczaID</DataField>
-        </Field>
-        <Field Name="IsinAdi">
-          <DataField>IsinAdi</DataField>
-        </Field>
-        <Field Name="AlımTuru">
-          <DataField>AlımTuru</DataField>
-        </Field>
-        <Field Name="HastaAdi">
-          <DataField>HastaAdi</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>

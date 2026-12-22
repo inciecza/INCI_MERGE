@@ -44,7 +44,7 @@ report 70804 "Bid Sales Quote DT_Inc"
             { }
             column(ItemBarcode; ItemBarcode)
             { }
-            column(LineNo; LineNo)
+            column(LineNo; "Document Line No.")
             { }
             dataitem("Bid Header-INC"; "Bid Header-INC")
             {
@@ -58,6 +58,17 @@ report 70804 "Bid Sales Quote DT_Inc"
                 column(AlımTuru; "Bid Type")
                 { }
                 column(HastaAdi; "Patient Name")
+                { }
+                column(Payment_Terms_Code; "Payment Terms Code")
+                { }
+
+            }
+            dataitem("BidPurchRequestLine"; "Bid Purchase Request Line-INC")
+            {
+
+                DataItemLinkReference = BidQuoteLine;
+                DataItemLink = "Bid No." = FIELD("Bid No."), "Document Line No." = FIELD("Document Line No.");
+                column(Expiration_Date; "Expiration Date")
                 { }
 
             }
