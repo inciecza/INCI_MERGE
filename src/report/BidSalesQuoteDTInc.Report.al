@@ -46,6 +46,8 @@ report 70804 "Bid Sales Quote DT_Inc"
             { }
             column(LineNo; "Document Line No.")
             { }
+            column(Expiration_Date; ExpirationDateText)
+            { }
             dataitem("Bid Header-INC"; "Bid Header-INC")
             {
                 DataItemLinkReference = BidQuoteLine;
@@ -59,18 +61,14 @@ report 70804 "Bid Sales Quote DT_Inc"
                 { }
                 column(HastaAdi; "Patient Name")
                 { }
-                column(Payment_Terms_Code; "Payment Terms Code")
+                column(PaymentTermDays; PaymentTermDays)
                 { }
 
-            }
-            dataitem("BidPurchRequestLine"; "Bid Purchase Request Line-INC")
-            {
-
-                DataItemLinkReference = BidQuoteLine;
-                DataItemLink = "Bid No." = FIELD("Bid No."), "Document Line No." = FIELD("Document Line No.");
-                column(Expiration_Date; "Expiration Date")
-                { }
-
+                trigger OnAfterGetRecord()
+                begin
+                    // "120G" -> "120"
+                    PaymentTermDays := DelChr("Payment Terms Code", '=', DelChr("Payment Terms Code", '=', '0123456789'));
+                end;
             }
             trigger OnPreDataItem()
             begin
@@ -96,6 +94,7 @@ report 70804 "Bid Sales Quote DT_Inc"
                     if LManufacturer.Get(LItem."Manufacturer Code") then
                         ManufacturerCode := LManufacturer.Name;
                 end;
+                ExpirationDateText := GetExpirationDateText(BidQuoteLine);
             end;
         }
 
@@ -131,6 +130,27 @@ report 70804 "Bid Sales Quote DT_Inc"
         CustomerNo := pCustomer;
     end;
 
+    // Satıra bağlı satın alma talep satırlarındaki en yakın miad tarihi; hiçbiri dolu değilse boş.
+    local procedure GetExpirationDateText(pBidQuoteLine: Record "Bid Quote Line-INC"): Text[10]
+    var
+        LPurchReqLine: Record "Bid Purchase Request Line-INC";
+        LExpirationDate: Date;
+    begin
+        LPurchReqLine.SetLoadFields("Expiration Date");
+        LPurchReqLine.SetRange("Bid No.", pBidQuoteLine."Bid No.");
+        LPurchReqLine.SetRange("Document Line No.", pBidQuoteLine."Document Line No.");
+        LPurchReqLine.SetFilter("Expiration Date", '<>%1', 0D);
+        if LPurchReqLine.FindSet() then
+            repeat
+                if (LExpirationDate = 0D) or (LPurchReqLine."Expiration Date" < LExpirationDate) then
+                    LExpirationDate := LPurchReqLine."Expiration Date";
+            until LPurchReqLine.Next() = 0;
+
+        if LExpirationDate = 0D then
+            exit('');
+        exit(Format(LExpirationDate, 0, '<Day,2>.<Month,2>.<Year4>'));
+    end;
+
     var
         CompanyInformation: Record "Company Information";
         CompanyInfEMail: Text[50];
@@ -139,4 +159,6 @@ report 70804 "Bid Sales Quote DT_Inc"
         LineNo: Integer;
         GeneralBidNo: Code[20];
         CustomerNo: Code[20];
+        PaymentTermDays: Text[10];
+        ExpirationDateText: Text[10];
 }

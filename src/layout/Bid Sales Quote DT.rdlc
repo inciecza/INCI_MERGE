@@ -24,91 +24,6 @@
       <rd:DataSourceID>9e50899c-d95f-44ab-96f2-56762e7331e8</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="SelltoCustomerName">
-          <DataField>SelltoCustomerName</DataField>
-        </Field>
-        <Field Name="SelltoCustomerName2">
-          <DataField>SelltoCustomerName2</DataField>
-        </Field>
-        <Field Name="SelltoCity">
-          <DataField>SelltoCity</DataField>
-        </Field>
-        <Field Name="CompanyInfAddres">
-          <DataField>CompanyInfAddres</DataField>
-        </Field>
-        <Field Name="CompanyInfAddres2">
-          <DataField>CompanyInfAddres2</DataField>
-        </Field>
-        <Field Name="CompanyInfPhone">
-          <DataField>CompanyInfPhone</DataField>
-        </Field>
-        <Field Name="CompanyInfFax">
-          <DataField>CompanyInfFax</DataField>
-        </Field>
-        <Field Name="CompanyInfEMail">
-          <DataField>CompanyInfEMail</DataField>
-        </Field>
-        <Field Name="Description">
-          <DataField>Description</DataField>
-        </Field>
-        <Field Name="Unit_of_Measure_Code">
-          <DataField>Unit_of_Measure_Code</DataField>
-        </Field>
-        <Field Name="Quantity">
-          <DataField>Quantity</DataField>
-        </Field>
-        <Field Name="QuantityFormat">
-          <DataField>QuantityFormat</DataField>
-        </Field>
-        <Field Name="Unit_Price">
-          <DataField>Unit_Price</DataField>
-        </Field>
-        <Field Name="Unit_PriceFormat">
-          <DataField>Unit_PriceFormat</DataField>
-        </Field>
-        <Field Name="Amount">
-          <DataField>Amount</DataField>
-        </Field>
-        <Field Name="AmountFormat">
-          <DataField>AmountFormat</DataField>
-        </Field>
-        <Field Name="ManufacturerCode">
-          <DataField>ManufacturerCode</DataField>
-        </Field>
-        <Field Name="ItemBarcode">
-          <DataField>ItemBarcode</DataField>
-        </Field>
-        <Field Name="LineNo">
-          <DataField>LineNo</DataField>
-        </Field>
-        <Field Name="InciEczaID">
-          <DataField>InciEczaID</DataField>
-        </Field>
-        <Field Name="IsinAdi">
-          <DataField>IsinAdi</DataField>
-        </Field>
-        <Field Name="AlımTuru">
-          <DataField>AlımTuru</DataField>
-        </Field>
-        <Field Name="HastaAdi">
-          <DataField>HastaAdi</DataField>
-        </Field>
-        <Field Name="Payment_Terms_Code">
-          <DataField>Payment_Terms_Code</DataField>
-        </Field>
-        <Field Name="Expiration_Date">
-          <DataField>Expiration_Date</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -904,7 +819,11 @@ Açıklaması</Value>
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
-                <TablixMember />
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Max(Len(Fields!Expiration_Date.Value &amp; ""), "DataSet_Result") = 0</Hidden>
+                  </Visibility>
+                </TablixMember>
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
@@ -1714,7 +1633,7 @@ Açıklaması</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>TEKLİFİMİZ 120 GÜN VADESİNDE GEÇERLİDİR.</Value>
+                      <Value>="TEKLİFİMİZ " &amp; First(Fields!PaymentTermDays.Value, "DataSet_Result") &amp; " GÜN VADESİNDE GEÇERLİDİR."</Value>
                       <Style>
                         <FontSize>9pt</FontSize>
                         <FontWeight>Bold</FontWeight>
@@ -1728,6 +1647,9 @@ Açıklaması</Value>
               <Left>0.21634in</Left>
               <Height>0.1875in</Height>
               <Width>7.54282in</Width>
+              <Visibility>
+                <Hidden>=Len(First(Fields!PaymentTermDays.Value, "DataSet_Result") &amp; "") = 0</Hidden>
+              </Visibility>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1887,12 +1809,6 @@ Açıklaması</Value>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -2260,4 +2176,89 @@ hRAUfWedn55TCki0IZLphgoQgpxnXfs06fmtvbeWKA4eHWZkcorQ8+npaKe70kbg+r5uz8/sgYcQ030v
   </EmbeddedImages>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="SelltoCustomerName">
+          <DataField>SelltoCustomerName</DataField>
+        </Field>
+        <Field Name="SelltoCustomerName2">
+          <DataField>SelltoCustomerName2</DataField>
+        </Field>
+        <Field Name="SelltoCity">
+          <DataField>SelltoCity</DataField>
+        </Field>
+        <Field Name="CompanyInfAddres">
+          <DataField>CompanyInfAddres</DataField>
+        </Field>
+        <Field Name="CompanyInfAddres2">
+          <DataField>CompanyInfAddres2</DataField>
+        </Field>
+        <Field Name="CompanyInfPhone">
+          <DataField>CompanyInfPhone</DataField>
+        </Field>
+        <Field Name="CompanyInfFax">
+          <DataField>CompanyInfFax</DataField>
+        </Field>
+        <Field Name="CompanyInfEMail">
+          <DataField>CompanyInfEMail</DataField>
+        </Field>
+        <Field Name="Description">
+          <DataField>Description</DataField>
+        </Field>
+        <Field Name="Unit_of_Measure_Code">
+          <DataField>Unit_of_Measure_Code</DataField>
+        </Field>
+        <Field Name="Quantity">
+          <DataField>Quantity</DataField>
+        </Field>
+        <Field Name="QuantityFormat">
+          <DataField>QuantityFormat</DataField>
+        </Field>
+        <Field Name="Unit_Price">
+          <DataField>Unit_Price</DataField>
+        </Field>
+        <Field Name="Unit_PriceFormat">
+          <DataField>Unit_PriceFormat</DataField>
+        </Field>
+        <Field Name="Amount">
+          <DataField>Amount</DataField>
+        </Field>
+        <Field Name="AmountFormat">
+          <DataField>AmountFormat</DataField>
+        </Field>
+        <Field Name="ManufacturerCode">
+          <DataField>ManufacturerCode</DataField>
+        </Field>
+        <Field Name="ItemBarcode">
+          <DataField>ItemBarcode</DataField>
+        </Field>
+        <Field Name="LineNo">
+          <DataField>LineNo</DataField>
+        </Field>
+        <Field Name="Expiration_Date">
+          <DataField>Expiration_Date</DataField>
+        </Field>
+        <Field Name="InciEczaID">
+          <DataField>InciEczaID</DataField>
+        </Field>
+        <Field Name="IsinAdi">
+          <DataField>IsinAdi</DataField>
+        </Field>
+        <Field Name="AlımTuru">
+          <DataField>AlımTuru</DataField>
+        </Field>
+        <Field Name="HastaAdi">
+          <DataField>HastaAdi</DataField>
+        </Field>
+        <Field Name="PaymentTermDays">
+          <DataField>PaymentTermDays</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>
