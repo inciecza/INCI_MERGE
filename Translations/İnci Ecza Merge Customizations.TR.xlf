@@ -2013,6 +2013,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Serial No. Master-B2F_Inc - Field Customer Name_Inc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="ReportExtension 3455091813 - ReportLayout 4289399359 - Property 2166945456" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 328405622">
+          <source>Miktarı fatura satırlarından ölçü birimi bazında toplar.</source>
+          <target>Miktarı fatura satırlarından ölçü birimi bazında toplar.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension Detailed VAT List-B2F2_Inc - ReportLayout DetailedVATListInc - Property Summary</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3455091813 - ReportLayout 4289399359 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 328405622">
+          <source>Detailed VAT List (Inci)</source>
+          <target>Detaylı KDV Listesi (İnci)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension Detailed VAT List-B2F2_Inc - ReportLayout DetailedVATListInc - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>
