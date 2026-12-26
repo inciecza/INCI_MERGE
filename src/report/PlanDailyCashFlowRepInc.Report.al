@@ -376,7 +376,6 @@ report 70822 "Plan. Daily CashFlow Rep._Inc"
     local procedure AddCustLedgerToTempVLE(var pCLE: Record "Cust. Ledger Entry")
     var
         Customer: Record Customer;
-        SalesInvHeader: Record "Sales Invoice Header";
         AmountLCY: Decimal;
     begin
         if not Customer.Get(pCLE."Customer No.") then
@@ -400,17 +399,13 @@ report 70822 "Plan. Daily CashFlow Rep._Inc"
             Customer."Customer Group_Inc"::"Group Company":
                 AddToTempVLE(pCLE."Due Date", 11, AmountLCY);
             Customer."Customer Group_Inc"::"Private Hospital":
-                begin
-                    if not SalesInvHeader.Get(pCLE."Document No.") then
-                        exit;
-                    case UpperCase(Format(SalesInvHeader."Item Payment Terms Type_Inc")) of
-                        'KISA VADE':
-                            AddToTempVLE(pCLE."Due Date", 12, AmountLCY);
-                        'UZUN VADE':
-                            AddToTempVLE(pCLE."Due Date", 13, AmountLCY);
-                        'KEYTRUDA':
-                            AddToTempVLE(pCLE."Due Date", 14, AmountLCY);
-                    end;
+                case pCLE."Maturity Type-INC" of
+                    pCLE."Maturity Type-INC"::"Short Term":
+                        AddToTempVLE(pCLE."Due Date", 12, AmountLCY);
+                    pCLE."Maturity Type-INC"::"Long Term":
+                        AddToTempVLE(pCLE."Due Date", 13, AmountLCY);
+                    pCLE."Maturity Type-INC"::Keytruda:
+                        AddToTempVLE(pCLE."Due Date", 14, AmountLCY);
                 end;
         end;
     end;

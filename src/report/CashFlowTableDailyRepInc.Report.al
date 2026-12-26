@@ -297,12 +297,12 @@ report 70827 "CashFlow Table Daily Rep._Inc"
         exit('');
     end;
 
-    // Her özel hastane müşterisi için faturadaki Item Payment Terms Type_Inc'e göre grup (12 = Kısa, 13 = Uzun, 14 = Keytruda)
+    // Her özel hastane müşterisi için fatura müşteri defter kaydındaki Maturity Type-INC'e göre grup (12 = Kısa, 13 = Uzun, 14 = Keytruda)
     local procedure LoadPrivateHospitalGroups()
     var
         CFEntry: Record "Cash Flow Forecast Entry";
         Customer: Record Customer;
-        SalesInvHeader: Record "Sales Invoice Header";
+        CustLedgEntry: Record "Cust. Ledger Entry";
         CustomerNo: Code[20];
     begin
         Clear(PrivateHospitalGroups);
@@ -313,16 +313,20 @@ report 70827 "CashFlow Table Daily Rep._Inc"
                 CustomerNo := GetCustomerNo(CFEntry);
                 if CustomerNo <> '' then
                     if Customer.Get(CustomerNo) then
-                        if Customer."Customer Group_Inc" = Customer."Customer Group_Inc"::"Private Hospital" then
-                            if SalesInvHeader.Get(CFEntry."Document No.") then
-                                case UpperCase(Format(SalesInvHeader."Item Payment Terms Type_Inc")) of
-                                    'KISA VADE':
+                        if Customer."Customer Group_Inc" = Customer."Customer Group_Inc"::"Private Hospital" then begin
+                            CustLedgEntry.SetRange("Document Type", CustLedgEntry."Document Type"::Invoice);
+                            CustLedgEntry.SetRange("Document No.", CFEntry."Document No.");
+                            CustLedgEntry.SetRange("Customer No.", CustomerNo);
+                            if CustLedgEntry.FindFirst() then
+                                case CustLedgEntry."Maturity Type-INC" of
+                                    CustLedgEntry."Maturity Type-INC"::"Short Term":
                                         SetPrivateHospitalGroup(CustomerNo, 12);
-                                    'UZUN VADE':
+                                    CustLedgEntry."Maturity Type-INC"::"Long Term":
                                         SetPrivateHospitalGroup(CustomerNo, 13);
-                                    'KEYTRUDA':
+                                    CustLedgEntry."Maturity Type-INC"::Keytruda:
                                         SetPrivateHospitalGroup(CustomerNo, 14);
                                 end;
+                        end;
             until CFEntry.Next() = 0;
     end;
 

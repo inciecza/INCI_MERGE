@@ -465,7 +465,6 @@ report 70826 "Plan. Monthly CashFlow Rep."
     local procedure AddCustLedgerToTempVLE(var pCLE: Record "Cust. Ledger Entry")
     var
         Customer: Record Customer;
-        SalesInvHeader: Record "Sales Invoice Header";
         AmountLCY: Decimal;
         EntryNo: Integer;
         Grp: Integer;
@@ -509,15 +508,13 @@ report 70826 "Plan. Monthly CashFlow Rep."
             Customer."Customer Group_Inc"::"Private Hospital":
                 begin
                     Grp := 7; // Vade tipi belirlenemeyen faturalar Müşteri tahsilat satırında kalır
-                    if SalesInvHeader.Get(pCLE."Document No.") then
-                        case UpperCase(Format(SalesInvHeader."Item Payment Terms Type_Inc")) of
-                            'UZUN VADE':
-                                Grp := 21;
-                            'KISA VADE':
-                                Grp := 22;
-                            'KEYTRUDA':
-                                Grp := 23;
-                        end;
+                    // Long Term faturalar yukarıda Müşteri çekleri (beklenen) satırına yazıldığı için burada ele alınmaz
+                    case pCLE."Maturity Type-INC" of
+                        pCLE."Maturity Type-INC"::"Short Term":
+                            Grp := 22;
+                        pCLE."Maturity Type-INC"::Keytruda:
+                            Grp := 23;
+                    end;
                     AddToTempVLE(EntryNo, Grp, AmountLCY);
                 end;
         end;
