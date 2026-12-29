@@ -778,6 +778,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Checks Collec. Payment Rep2 - Control Consolide - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1984224290 - Control 4237283545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Checks Collec. Payment Rep2 - Control DocumentType - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 1984224290 - Control 845401037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>End Date</source>
           <note from="Developer" annotates="general" priority="2"></note>

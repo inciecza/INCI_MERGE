@@ -185,7 +185,9 @@ report 70828 "Guaranty Limit Report_Inc"
         Buffer."Cash Limit" += pCashLimit;
         Buffer."Non-Cash Limit" += pNonCashLimit;
         Buffer."Used Cash Credit" += pUsedCash;
+        Buffer."Used Cash Credit" := Buffer."Used Cash Credit" * -1;
         Buffer."Used Non-Cash Credit" += pUsedNonCash;
+        Buffer."Used Non-Cash Credit" := Buffer."Used Non-Cash Credit" * -1;
         Buffer.Modify();
     end;
 
