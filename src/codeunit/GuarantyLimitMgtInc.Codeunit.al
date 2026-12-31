@@ -2,8 +2,8 @@ codeunit 70803 "Guaranty Limit Mgt_Inc"
 {
     /// <summary>
     /// Banka bazinda Nakti / Gayri Nakti limit toplamlarini ve Verilen + Aktif teminatlarin
-    /// kullanilan tutarlarini hesaplar. Kullanilan tutar teminat hareketlerindeki Amount (LCY)
-    /// toplamidir (Excel'deki gibi isaretiyle: kalan = limit + kullanilan).
+    /// kullanilan tutarlarini hesaplar. Kullanilan tutar, teminat hareketlerindeki Amount (LCY)
+    /// toplaminin ters isaretlisidir, yani eksi doner (kalan = limit + kullanilan).
     /// </summary>
     procedure CalcBankLimits(pBankCode: Code[3]; var pCashLimit: Decimal; var pNonCashLimit: Decimal; var pUsedCash: Decimal; var pUsedNonCash: Decimal)
     var
@@ -36,9 +36,9 @@ codeunit 70803 "Guaranty Limit Mgt_Inc"
                 GuarantyLedgerEntry.SetRange("Guaranty No.", Guaranty."No.");
                 GuarantyLedgerEntry.CalcSums("Amount (LCY)");
                 if IsCashGuaranty(Guaranty) then
-                    pUsedCash += GuarantyLedgerEntry."Amount (LCY)"
+                    pUsedCash -= GuarantyLedgerEntry."Amount (LCY)"
                 else
-                    pUsedNonCash += GuarantyLedgerEntry."Amount (LCY)";
+                    pUsedNonCash -= GuarantyLedgerEntry."Amount (LCY)";
             until Guaranty.Next() = 0;
     end;
 

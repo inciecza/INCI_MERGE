@@ -1,4 +1,4 @@
-report 70828 "Guaranty Limit Report_Inc"
+﻿report 70828 "Guaranty Limit Report_Inc"
 {
     ApplicationArea = All;
     Caption = 'Guaranty Limit Report';
@@ -10,8 +10,13 @@ report 70828 "Guaranty Limit Report_Inc"
     {
         dataitem(Guaranty; "Guaranty-B2F")
         {
-            DataItemTableView = sorting("No.") where(Type = const(Sent));
+            DataItemTableView = sorting("No.") where(Type = const(Sent), "Posting Status" = filter(<> Inactive));
             RequestFilterFields = "Bank Code", "Guaranty Type", "Posting Status";
+
+            trigger OnPreDataItem()
+            begin
+                LoadBankLimits();
+            end;
 
             trigger OnAfterGetRecord()
             begin
@@ -66,6 +71,8 @@ report 70828 "Guaranty Limit Report_Inc"
 
             trigger OnAfterGetRecord()
             begin
+                if (not ShowDetail) and (Buffer."Row Level" = 2) then
+                    CurrReport.Skip();
                 if Buffer.Section = 1 then
                     ReportLevel := 3
                 else
@@ -80,25 +87,77 @@ report 70828 "Guaranty Limit Report_Inc"
         {
             area(Content)
             {
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field(ShowDetail; ShowDetail)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Show Detail';
+                        ToolTip = 'Specifies whether the detail lines are shown under each guaranty type.';
+                    }
+                }
             }
         }
     }
 
+    local procedure LoadBankLimits()
+    var
+        BankLimit: Record "Bank Limit-B2F";
+        GuarantyType: Record "Guaranty Type-B2F";
+        LimitCodes: List of [Code[20]];
+        TypeFilter: Text;
+    begin
+        // Banka limit tablosundaki tum kayitlar, teminatta kullanilmasa da raporda gorunur
+        if Guaranty.GetFilter("Bank Code") <> '' then
+            BankLimit.SetFilter("Bank Code", Guaranty.GetFilter("Bank Code"));
+
+        TypeFilter := Guaranty.GetFilter("Guaranty Type");
+        if TypeFilter <> '' then begin
+            GuarantyType.SetFilter(Code, TypeFilter);
+            if GuarantyType.FindSet() then
+                repeat
+                    LimitCodes.Add(GuarantyType."Bank Limit Type");
+                until GuarantyType.Next() = 0;
+        end;
+
+        if BankLimit.FindSet() then
+            repeat
+                if (TypeFilter = '') or LimitCodes.Contains(BankLimit."Limit Code") then
+                    AddBankLimit(BankLimit);
+            until BankLimit.Next() = 0;
+    end;
+
+    local procedure AddBankLimit(BankLimit: Record "Bank Limit-B2F")
+    var
+        CashLimit: Decimal;
+        NonCashLimit: Decimal;
+    begin
+        if IsCashLimit(BankLimit."Limit Code") then
+            CashLimit := BankLimit."Limit Amount"
+        else
+            NonCashLimit := BankLimit."Limit Amount";
+
+        SetBankName(BankLimit."Bank Code", BankLimit."Bank Name");
+        SetTypeName(BankLimit."Bank Code", BankLimit."Limit Code", GetLimitTypeName(BankLimit."Limit Code"));
+
+        AddAmounts(0, BankLimit."Bank Code", BankLimit."Limit Code", 1, '', CashLimit, NonCashLimit, 0, 0);
+        AddAmounts(0, BankLimit."Bank Code", '', 0, '', CashLimit, NonCashLimit, 0, 0);
+        AddAmounts(1, '', '', 0, '', CashLimit, NonCashLimit, 0, 0);
+    end;
+
     local procedure ProcessGuaranty()
     var
         GuarantyType: Record "Guaranty Type-B2F";
-        BankLimitType: Record "Bank Limit Type-B2F";
-        BankLimit: Record "Bank Limit-B2F";
         GuarantyLedgerEntry: Record "Guaranty Ledger Entry-B2F";
         LimitCode: Code[20];
-        IsCash: Boolean;
-        TypeLimit: Decimal;
-        UsedAmount: Decimal;
+        TypeCode: Code[20];
+        UsedCash: Decimal;
+        UsedNonCash: Decimal;
         TypeName: Text[100];
         SourceName: Text[100];
     begin
         // Teminat tipi -> Banka limit tipi -> Nakit / Gayri Nakit siniflandirmasi
-        LimitCode := '';
         TypeName := Guaranty."Guaranty Type";
         if GuarantyType.Get(Guaranty."Guaranty Type") then begin
             LimitCode := GuarantyType."Bank Limit Type";
@@ -108,62 +167,73 @@ report 70828 "Guaranty Limit Report_Inc"
         if LimitCode = '' then
             LimitCode := Guaranty."Bank Limit Type";
 
-        IsCash := true;
-        if LimitCode <> '' then
-            if BankLimitType.Get(LimitCode) then
-                IsCash := BankLimitType.Classification = BankLimitType.Classification::Cash;
+        // Teminat tipi satiri limit koduna gore gruplanir; boylece her limit bir kez sayilir
+        TypeCode := LimitCode;
+        if TypeCode = '' then
+            TypeCode := Guaranty."Guaranty Type";
 
-        // Kullanilan kredi (teminat hareketleri)
-        GuarantyLedgerEntry.Reset();
+        // Kullanilan kredi (teminat hareketleri) raporda eksi gosterilir
         GuarantyLedgerEntry.SetRange("Guaranty No.", Guaranty."No.");
         GuarantyLedgerEntry.CalcSums("Amount (LCY)");
-        UsedAmount := GuarantyLedgerEntry."Amount (LCY)";
+        if IsCashLimit(LimitCode) then
+            UsedCash := -GuarantyLedgerEntry."Amount (LCY)"
+        else
+            UsedNonCash := -GuarantyLedgerEntry."Amount (LCY)";
 
-        // Banka satiri (Seviye 0)
-        GetRow(0, Guaranty."Bank Code", '', 0, '');
-        if Buffer."Bank Name" = '' then begin
-            Buffer."Bank Name" := Guaranty."Bank Name";
-            Buffer.Modify();
-        end;
+        SetBankName(Guaranty."Bank Code", Guaranty."Bank Name");
+        GetRow(0, Guaranty."Bank Code", TypeCode, 1, '');
+        if Buffer."Type Name" = '' then
+            SetTypeName(Guaranty."Bank Code", TypeCode, TypeName);
 
-        // Teminat tipi satiri (Seviye 1): limit banka + tip bazinda bir kez alinir
-        if not Buffer.Get(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 1, '') then begin
-            TypeLimit := 0;
-            if LimitCode <> '' then begin
-                BankLimit.Reset();
-                BankLimit.SetRange("Bank Code", Guaranty."Bank Code");
-                BankLimit.SetRange("Limit Code", LimitCode);
-                BankLimit.CalcSums("Limit Amount");
-                TypeLimit := BankLimit."Limit Amount";
-            end;
-            GetRow(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 1, '');
-            Buffer."Type Name" := TypeName;
-            Buffer.Modify();
-
-            if IsCash then begin
-                AddAmounts(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 1, '', TypeLimit, 0, 0, 0);
-                AddAmounts(0, Guaranty."Bank Code", '', 0, '', TypeLimit, 0, 0, 0);
-                AddAmounts(1, '', '', 0, '', TypeLimit, 0, 0, 0);
-            end else begin
-                AddAmounts(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 1, '', 0, TypeLimit, 0, 0);
-                AddAmounts(0, Guaranty."Bank Code", '', 0, '', 0, TypeLimit, 0, 0);
-                AddAmounts(1, '', '', 0, '', 0, TypeLimit, 0, 0);
-            end;
-        end;
-
-        // Aciklama satiri (Seviye 2, kaynak adi) ve kullanilan krediler
+        // Aciklama satiri (Seviye 2, kaynak adi) ve ust toplamlar
         SourceName := CopyStr(Guaranty."Source Name", 1, 100);
-        if IsCash then begin
-            AddAmounts(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 2, SourceName, 0, 0, UsedAmount, 0);
-            AddAmounts(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 1, '', 0, 0, UsedAmount, 0);
-            AddAmounts(0, Guaranty."Bank Code", '', 0, '', 0, 0, UsedAmount, 0);
-            AddAmounts(1, '', '', 0, '', 0, 0, UsedAmount, 0);
-        end else begin
-            AddAmounts(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 2, SourceName, 0, 0, 0, UsedAmount);
-            AddAmounts(0, Guaranty."Bank Code", Guaranty."Guaranty Type", 1, '', 0, 0, 0, UsedAmount);
-            AddAmounts(0, Guaranty."Bank Code", '', 0, '', 0, 0, 0, UsedAmount);
-            AddAmounts(1, '', '', 0, '', 0, 0, 0, UsedAmount);
-        end;
+        AddAmounts(0, Guaranty."Bank Code", TypeCode, 2, SourceName, 0, 0, UsedCash, UsedNonCash);
+        AddAmounts(0, Guaranty."Bank Code", TypeCode, 1, '', 0, 0, UsedCash, UsedNonCash);
+        AddAmounts(0, Guaranty."Bank Code", '', 0, '', 0, 0, UsedCash, UsedNonCash);
+        AddAmounts(1, '', '', 0, '', 0, 0, UsedCash, UsedNonCash);
+    end;
+
+    local procedure IsCashLimit(LimitCode: Code[20]): Boolean
+    var
+        BankLimitType: Record "Bank Limit Type-B2F";
+    begin
+        if LimitCode <> '' then
+            if BankLimitType.Get(LimitCode) then
+                exit(BankLimitType.Classification = BankLimitType.Classification::Cash);
+        exit(true);
+    end;
+
+    local procedure GetLimitTypeName(LimitCode: Code[20]): Text[100]
+    var
+        GuarantyType: Record "Guaranty Type-B2F";
+        BankLimitType: Record "Bank Limit Type-B2F";
+    begin
+        // Limit koduna tek teminat tipi bagliysa onun adi, degilse limit tipinin adi kullanilir
+        GuarantyType.SetRange("Bank Limit Type", LimitCode);
+        if GuarantyType.Count() = 1 then
+            if GuarantyType.FindFirst() then
+                if GuarantyType.Description <> '' then
+                    exit(GuarantyType.Description);
+        if BankLimitType.Get(LimitCode) then
+            if BankLimitType.Description <> '' then
+                exit(BankLimitType.Description);
+        exit(LimitCode);
+    end;
+
+    local procedure SetBankName(BankCode: Code[3]; BankName: Text)
+    begin
+        GetRow(0, BankCode, '', 0, '');
+        if Buffer."Bank Name" <> '' then
+            exit;
+        Buffer."Bank Name" := CopyStr(BankName, 1, MaxStrLen(Buffer."Bank Name"));
+        Buffer.Modify();
+    end;
+
+    local procedure SetTypeName(BankCode: Code[3]; TypeCode: Code[20]; TypeName: Text[100])
+    begin
+        GetRow(0, BankCode, TypeCode, 1, '');
+        Buffer."Type Name" := TypeName;
+        Buffer.Modify();
     end;
 
     local procedure GetRow(pSection: Integer; pBankCode: Code[3]; pTypeCode: Code[20]; pLevel: Integer; pDescription: Text[100])
@@ -185,9 +255,7 @@ report 70828 "Guaranty Limit Report_Inc"
         Buffer."Cash Limit" += pCashLimit;
         Buffer."Non-Cash Limit" += pNonCashLimit;
         Buffer."Used Cash Credit" += pUsedCash;
-        Buffer."Used Cash Credit" := Buffer."Used Cash Credit" * -1;
         Buffer."Used Non-Cash Credit" += pUsedNonCash;
-        Buffer."Used Non-Cash Credit" := Buffer."Used Non-Cash Credit" * -1;
         Buffer.Modify();
     end;
 
@@ -212,4 +280,5 @@ report 70828 "Guaranty Limit Report_Inc"
 
     var
         ReportLevel: Integer;
+        ShowDetail: Boolean;
 }

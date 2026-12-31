@@ -937,7 +937,6 @@
           <source>Document Type</source>
           <target>Belge Türü</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Checks Collec. Payment Rep2 - Control DocumentType - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1984224290 - Control 845401037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -1161,6 +1160,24 @@
           <target>Teminat Limit Raporu</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Guaranty Limit Report_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1591698021 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <target>Seçenekler</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Guaranty Limit Report_Inc - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1591698021 - Control 343433534 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the detail lines are shown under each guaranty type.</source>
+          <target>Her teminat tipinin altında detay satırlarının gösterilip gösterilmeyeceğini belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Guaranty Limit Report_Inc - Control ShowDetail - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1591698021 - Control 343433534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Detail</source>
+          <target>Detay Göster</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Guaranty Limit Report_Inc - Control ShowDetail - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4153454431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inc Item Identification Label</source>
@@ -2001,6 +2018,13 @@
           <target>Özel Hastane</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item Category_Inc - Field Private hospital_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3213197364 - Field 3030386939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 463323981">
+          <source>Item Payment Terms Type</source>
+          <target>Malzeme Ödeme Şartları Türü</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item Templ._Inc - Field Item Payment Terms Type_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1298796624 - Field 787448107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Manufacturer Name2</source>
