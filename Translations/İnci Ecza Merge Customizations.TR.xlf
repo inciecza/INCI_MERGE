@@ -1845,6 +1845,54 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order SubformM_Inc - Action ItemMiad2_Inc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3141249201 - Control 3862802595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Specifies the credit limit minus open invoices and the not yet invoiced amount of other released sales orders. This document is not deducted.</source>
+          <target>Kredi limitinden açık faturalar ve diğer onaylı satış siparişlerinin henüz faturalanmamış tutarı düşülerek bulunur. Bu belge düşülmez.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control AvailableRisk_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3141249201 - Control 3862802595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Available Risk</source>
+          <target>Kullanılabilir Risk</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control AvailableRisk_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3141249201 - Control 4292964630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Specifies the GLN from the customer card.</source>
+          <target>Müşteri kartındaki GLN numarasını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control Customer GLN_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3141249201 - Control 999104866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Specifies the ship-to GLN from the customer card.</source>
+          <target>Müşteri kartındaki sevk GLN numarasını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control Customer Ship-to GLN_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1870212320 - Control 3862802595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
+          <source>Specifies the credit limit minus open invoices and the not yet invoiced amount of other released sales orders. This document is not deducted.</source>
+          <target>Kredi limitinden açık faturalar ve diğer onaylı satış siparişlerinin henüz faturalanmamış tutarı düşülerek bulunur. Bu belge düşülmez.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control AvailableRisk_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1870212320 - Control 3862802595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
+          <source>Available Risk</source>
+          <target>Kullanılabilir Risk</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control AvailableRisk_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1870212320 - Control 4292964630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
+          <source>Specifies the GLN from the customer card.</source>
+          <target>Müşteri kartındaki GLN numarasını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control Customer GLN_Inc - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1870212320 - Control 999104866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
+          <source>Specifies the ship-to GLN from the customer card.</source>
+          <target>Müşteri kartındaki sevk GLN numarasını belirtir.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control Customer Ship-to GLN_Inc - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2736622123 - Action 3346821871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 416138076">
           <source>Item Miad Location Page</source>
           <target>Madde Miad Sayfası</target>
@@ -2023,7 +2071,6 @@
           <source>Item Payment Terms Type</source>
           <target>Malzeme Ödeme Şartları Türü</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item Templ._Inc - Field Item Payment Terms Type_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1298796624 - Field 787448107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
@@ -2031,6 +2078,18 @@
           <target>Firma Adı</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension Item2_Inc - Field Manufacturer Name2_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2004308168 - Field 4292964630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>GLN</source>
+          <target>GLN</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Sales Header Merge_Inc - Field Customer GLN_Inc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2004308168 - Field 999104866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Ship-to GLN</source>
+          <target>Sevk GLN</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Sales Header Merge_Inc - Field Customer Ship-to GLN_Inc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3213911206 - Field 3810959726 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3399585325">
           <source>Customer Region Code</source>
@@ -2055,66 +2114,6 @@
           <target>Detaylı KDV Listesi (İnci)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension Detailed VAT List-B2F2_Inc - ReportLayout DetailedVATListInc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3141249201 - Control 3862802595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
-          <source>Specifies the credit limit minus open invoices and the not yet invoiced amount of other released sales orders. This document is not deducted.</source>
-          <target>Kredi limitinden açık faturalar ve diğer onaylı satış siparişlerinin henüz faturalanmamış tutarı düşülerek bulunur. Bu belge düşülmez.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control AvailableRisk_Inc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3141249201 - Control 3862802595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
-          <source>Available Risk</source>
-          <target>Kullanılabilir Risk</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control AvailableRisk_Inc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3141249201 - Control 4292964630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
-          <source>Specifies the GLN from the customer card.</source>
-          <target>Müşteri kartındaki GLN numarasını belirtir.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control Customer GLN_Inc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3141249201 - Control 999104866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
-          <source>Specifies the ship-to GLN from the customer card.</source>
-          <target>Müşteri kartındaki sevk GLN numarasını belirtir.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Order2_Inc - Control Customer Ship-to GLN_Inc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1870212320 - Control 3862802595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
-          <source>Specifies the credit limit minus open invoices and the not yet invoiced amount of other released sales orders. This document is not deducted.</source>
-          <target>Kredi limitinden açık faturalar ve diğer onaylı satış siparişlerinin henüz faturalanmamış tutarı düşülerek bulunur. Bu belge düşülmez.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control AvailableRisk_Inc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1870212320 - Control 3862802595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
-          <source>Available Risk</source>
-          <target>Kullanılabilir Risk</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control AvailableRisk_Inc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1870212320 - Control 4292964630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
-          <source>Specifies the GLN from the customer card.</source>
-          <target>Müşteri kartındaki GLN numarasını belirtir.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control Customer GLN_Inc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1870212320 - Control 999104866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
-          <source>Specifies the ship-to GLN from the customer card.</source>
-          <target>Müşteri kartındaki sevk GLN numarasını belirtir.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Sales Quote GLN_Inc - Control Customer Ship-to GLN_Inc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2004308168 - Field 4292964630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
-          <source>GLN</source>
-          <target>GLN</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Sales Header Merge_Inc - Field Customer GLN_Inc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2004308168 - Field 999104866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
-          <source>Ship-to GLN</source>
-          <target>Sevk GLN</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Sales Header Merge_Inc - Field Customer Ship-to GLN_Inc - Property Caption</note>
         </trans-unit>
       </group>
     </body>
